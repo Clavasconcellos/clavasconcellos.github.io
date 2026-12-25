@@ -271,15 +271,6 @@ html.is-dark .theme-btn .sun {
 }
 
 @media (max-width: 1023px) {
-  .bar {
-    padding: 16px 24px;
-    gap: 16px;
-  }
-  .brand .full img {
-    height: 34px;
-  }
-}
-@media (max-width: 899px) {
   .site-header {
     padding: 0;
     top: 0;
@@ -485,25 +476,30 @@ html.menu-open {
 }
 
 /* ---------- footer ---------- */
+/* Desktop: logo, list of cases and the next case side by side. Below 1024px: next case first, then logo and list. */
 .site-footer {
   background: var(--band-white);
   padding-block: 64px 32px;
 }
-.site-footer .grid {
-  row-gap: 48px;
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 392fr) minmax(0, 240fr) minmax(0, 392fr);
+  column-gap: 64px;
 }
 .foot-brand {
-  grid-column: 1 / span 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 24px;
-  min-height: 220px;
 }
 .foot-brand .logo-v {
   width: 219px;
   height: auto;
   margin: -17px 0 0 -16px;
+}
+.foot-brand .logo-m,
+:root .foot-brand .logo-m {
+  display: none !important;
 }
 .socials {
   display: flex;
@@ -518,14 +514,10 @@ html.menu-open {
   width: 24px;
   height: 24px;
 }
-.foot-list {
-  grid-column: 5 / span 2;
-  min-width: 0;
-}
 .foot-list h2 {
   font-weight: 700;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5;
   padding-bottom: 16px;
   font-variation-settings:
     'YTLC' 440,
@@ -539,8 +531,7 @@ html.menu-open {
   flex-direction: column;
   gap: 12px;
 }
-.foot-list a,
-.foot-list span {
+.foot-list a {
   display: inline-block;
   padding-block: 12px;
   color: var(--ink-85);
@@ -551,39 +542,109 @@ html.menu-open {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.foot-list span {
-  color: var(--tag);
+.foot-forward {
+  justify-self: end;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: right;
+  text-decoration: none;
+  border-radius: 4px;
 }
+.foot-forward .t-eyebrow {
+  padding-right: 48px;
+}
+.foot-forward-name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-85);
+  text-wrap: balance;
+}
+.foot-forward svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 6px 12px 0 0;
+  transition: transform var(--d-s) var(--ease-out);
+}
+.foot-forward:hover .foot-forward-name {
+  color: var(--brand);
+}
+.foot-forward:hover svg {
+  transform: translateX(6px);
+}
+.foot-disclaimer,
 .foot-bottom {
   grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  border-top: 1px solid var(--hairline);
-  padding-top: 20px;
-  font-size: 12px;
-  line-height: 14px;
 }
-.foot-bottom .foot-disclaimer {
-  flex-basis: 100%;
-  max-width: 120ch;
+.foot-disclaimer {
+  margin-top: 48px;
   text-wrap: pretty;
 }
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.75rem;
+  line-height: 1.17;
+}
 @media (max-width: 1023px) {
-  .foot-brand {
-    grid-column: 1 / span 3;
+  .site-footer {
+    padding-block: 24px;
   }
-  .foot-list {
-    grid-column: 4 / span 3;
+  .foot-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .foot-forward {
+    order: -1;
+    gap: 0;
+  }
+  .foot-forward .t-eyebrow {
+    font-size: 0.625rem;
+    line-height: 1.25rem;
+  }
+  .foot-forward-name {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .foot-forward svg {
+    margin-top: 0;
+  }
+  .foot-brand {
+    padding-bottom: 32px;
+  }
+  .foot-brand .logo-v,
+  :root .foot-brand .logo-v {
+    display: none !important;
+  }
+  html:not(.is-dark) .foot-brand .logo-m.lt,
+  html.is-dark .foot-brand .logo-m.dk {
+    display: block !important;
+  }
+  .foot-disclaimer {
+    margin-top: 0;
+  }
+  .foot-bottom {
+    flex-direction: column;
+    margin-top: 0;
+    padding-top: 20px;
   }
 }
-@media (max-width: 599px) {
-  .foot-brand,
-  .foot-list {
-    grid-column: 1 / -1;
-  }
-  .foot-brand {
-    min-height: 0;
+@media (prefers-reduced-motion: reduce) {
+  .foot-forward svg {
+    transition: none;
   }
 }

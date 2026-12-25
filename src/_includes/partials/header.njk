@@ -10,9 +10,9 @@
           id="projects-btn"
           aria-expanded="false"
           aria-controls="projects-menu"
-          {%- if route in site.projects %} aria-current="true"{% endif %}
+          {%- for case in site.cases %}{% if route == case.route %} aria-current="true"{% endif %}{% endfor %}
         >
-          <span data-i18n="navProjects">Projects</span>
+          <span data-i18n="navProjects">Case Studies</span>
           <svg class="chev chev-down" viewBox="0 0 16 16" aria-hidden="true">
             <path
               d="M11.5286 5.52865C11.789 5.2683 12.211 5.2683 12.4714 5.52865C12.7317 5.789 12.7317 6.211 12.4714 6.47135L8.47135 10.4714C8.21101 10.7317 7.789 10.7317 7.52865 10.4714L3.52865 6.47135C3.2683 6.211 3.2683 5.789 3.52865 5.52865C3.789 5.2683 4.211 5.2683 4.47135 5.52865L8 9.05729L11.5286 5.52865Z"
@@ -28,30 +28,14 @@
         </button>
         <div class="overlay" id="projects-menu">
           <ul>
+            {%- for case in site.cases %}
             <li>
-              <a class="option" href="/3tentos/"{% if route == '3tentos' %} aria-current="page"{% endif %}
-                ><span>3tentos</span
+              <a class="option" href="/{{ case.route }}/"{% if route == case.route %} aria-current="page"{% endif %}
+                ><span{% if case.key %} data-i18n="{{ case.key }}"{% endif %}>{{ case.name }}</span
                 ><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-check" /></svg
               ></a>
             </li>
-            <li>
-              <a class="option" href="/bestegg/"{% if route == 'bestegg' %} aria-current="page"{% endif %}
-                ><span>Best Egg</span
-                ><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-check" /></svg
-              ></a>
-            </li>
-            <li>
-              <a class="option" href="/tentoscap/"{% if route == 'tentoscap' %} aria-current="page"{% endif %}
-                ><span>TentosCap</span
-                ><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-check" /></svg
-              ></a>
-            </li>
-            <li>
-              <a class="option" href="/foca/"{% if route == 'foca' %} aria-current="page"{% endif %}
-                ><span data-i18n="fnc">Foca no Concurso (Focus on the Exam)</span
-                ><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-check" /></svg
-              ></a>
-            </li>
+            {%- endfor %}
           </ul>
         </div>
       </div>
@@ -169,20 +153,11 @@
       <li>
         <a class="mpill" href="/resume/"{% if route == 'resume' %} aria-current="page"{% endif %}><span data-i18n="navResume">Resume</span></a>
       </li>
+      {%- for case in site.cases %}
       <li>
-        <a class="mpill" href="/3tentos/"{% if route == '3tentos' %} aria-current="page"{% endif %}><span>3tentos</span></a>
+        <a class="mpill" href="/{{ case.route }}/"{% if route == case.route %} aria-current="page"{% endif %}><span{% if case.key %} data-i18n="{{ case.key }}"{% endif %}>{{ case.name }}</span></a>
       </li>
-      <li>
-        <a class="mpill" href="/bestegg/"{% if route == 'bestegg' %} aria-current="page"{% endif %}><span>Best Egg</span></a>
-      </li>
-      <li>
-        <a class="mpill" href="/tentoscap/"{% if route == 'tentoscap' %} aria-current="page"{% endif %}><span>TentosCap</span></a>
-      </li>
-      <li>
-        <a class="mpill" href="/foca/"{% if route == 'foca' %} aria-current="page"{% endif %}
-          ><span data-i18n="fnc">Foca no Concurso (Focus on the Exam)</span></a
-        >
-      </li>
+      {%- endfor %}
     </ul>
     <div class="panel-actions"></div>
   </nav>

@@ -124,7 +124,7 @@
 }
 
 /* pause/play icon button (Passiflora icon button: alternative, primary, medium) with a right-side tooltip.
-   Used on the home hero video and on each Foca strip. Hidden when the OS asks for reduced motion, since nothing moves then. */
+   Used on the home hero video, the case study clips and each Foca strip. Hidden when the OS asks for reduced motion, since nothing moves then. */
 .motion-btn {
   position: absolute;
   z-index: 3;
@@ -209,6 +209,68 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-btn {
     display: none;
+  }
+}
+/* ---------- screen recording over its still (js/clips.js) ---------- */
+.clip {
+  border-radius: 8px;
+}
+.clip:not(.alpha) {
+  overflow: hidden;
+  box-shadow:
+    0 4px 4px -1px rgba(28, 28, 28, 0.05),
+    0 16px 24px -8px rgba(28, 28, 28, 0.18);
+}
+.clip[data-mode='hover'] {
+  cursor: pointer;
+}
+.clip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.clip.showing video {
+  opacity: 1;
+}
+.clip.alpha.showing > img {
+  opacity: 0;
+}
+/* Safari gets a version with a solid background, so it reads as a panel */
+.clip.flat video {
+  border-radius: 12px;
+}
+.clip .motion-btn {
+  right: 16px;
+  bottom: 16px;
+}
+.clip .motion-btn::after {
+  left: auto;
+  right: 100%;
+  border-left: 0;
+  border-right: 12px solid transparent;
+}
+.clip .motion-btn::before {
+  left: auto;
+  right: calc(100% + 7px);
+}
+.narrow-only {
+  display: none;
+}
+@media (max-width: 599px) {
+  .wide-only {
+    display: none;
+  }
+  .clip.narrow-only {
+    display: block;
+    aspect-ratio: 375/500;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip .motion-btn {
+    display: inline-grid;
   }
 }
 .featured-media .motion-btn {

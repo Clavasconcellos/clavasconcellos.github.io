@@ -10,18 +10,21 @@ const SINGLE = [
   '.ai-head',
   '.ai-step-body',
   '.contact .wrap',
+  '.impact',
   '.chapter > h2',
-  '.chapter-body',
-  '.rd-sub',
+  '.pair',
+  '.marked-quote',
+  '.bold-quote',
+  '.t-lead',
+  '.section-intro',
   '.strip',
   '.strip-copy',
-  '.quote.qr',
   '.rv-head',
 ];
 /* these also scale down slightly as they settle */
 const MEDIA = ['.feature'];
 /* children reveal one after another */
-const GROUPS = ['.stats', '.work-list', '.summary', '.insights', '.tests', '.rv-items'];
+const GROUPS = ['.stats', '.work-list', '.facts', '.text-rows', '.findings', '.tests', '.rv-items'];
 const STAGGER_MS = 70;
 const IMAGE_WAIT_MS = 1500;
 

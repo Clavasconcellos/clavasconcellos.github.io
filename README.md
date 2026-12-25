@@ -11,7 +11,7 @@ Live at **[clavasconcellos.github.io](https://clavasconcellos.github.io/)**.
 - English and Brazilian Portuguese, picked from the visitor's browser language and switchable at any time.
 - Light and dark themes that follow the system setting, with a manual toggle.
 - A background of soft leaf shadows drawn live with WebGL, so it stays sharp at any screen size. A static image is used when WebGL isn't available.
-- Before/after comparison sliders, animated project logos and scroll reveals.
+- Before/after comparison sliders, screen recordings of the redesigned apps, animated project logos and scroll reveals.
 
 ## Accessibility
 
@@ -31,7 +31,8 @@ src/
   _includes/
     layouts/base.njk  the document shell: head, header, main, footer
     partials/         header, footer, icon sprite and toast, shared by every page
-  _data/site.js       site address and page lists used by the templates
+    macros/case.njk   building blocks of the case studies: hero, facts, impact, section titles, quotes, features, clips
+  _data/site.js       site address, the list of cases and the order of the "next case" links
   index.njk           home page content
   resume.njk          one file per page; the front matter sets its address, title, description and preview image
   3tentos.njk, bestegg.njk, tentoscap.njk, foca.njk
@@ -46,11 +47,14 @@ src/
     main.js           entry point: starts the modules in order
     i18n.js           English/Portuguese switching (i18n/pt.js holds the Portuguese copy)
     page.js           which page this is, its translated title, and the skip link
-    header.js         Projects dropdown and mobile menu
+    header.js         Case Studies dropdown and mobile menu
     theme.js          light/dark mode
     motion.js         hero video and pause/play buttons
     background.js     WebGL leaf-shadow background
     compare.js        before/after sliders
+    clips.js          screen recordings and the entrance of the Foca hero
+    scroll-rail.js    section index that follows the reading position (home and resume)
+    count-up.js       numbers that count up when they come into view
     reveal.js         scroll reveal
     projects-list.js  home projects list hover
     toast.js          copy-email button and its confirmation

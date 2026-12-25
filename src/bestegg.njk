@@ -3,216 +3,77 @@ layout: layouts/base.njk
 permalink: /bestegg/
 route: bestegg
 titleKey: titleBestegg
-title: Best Egg · Clarissa Pilla Vasconcellos
-description: "Um app para 1,5 milhão de clientes: levando a gestão de empréstimos para iOS e Android. Estudo de caso de Clarissa Pilla Vasconcellos, Product Designer."
+title: Best Egg App · Clarissa Pilla Vasconcellos
+description: "Um app para quase 1,5 milhão de clientes: levando a gestão de empréstimos para iOS e Android. Estudo de caso de Clarissa Pilla Vasconcellos, Product Designer."
 ogImage: og-bestegg.jpg
 ogAlt: "A tela de login do aplicativo da Best Egg em um celular segurado por uma mão, ao lado de uma pessoa usando o celular."
 ---
+{% import "macros/case.njk" as case %}
+
 <div class="view enter" data-view="bestegg">
-  <section class="case-hero be-hero">
-    <div class="wrap">
-      <h1 class="t-hero-s">
-        <span data-i18n="beH1a">An app for 1.5 million clients:</span>
-        <span class="line2" data-i18n="beH1b">Bringing loan management to iOS and Android</span>
-      </h1>
-    </div>
-  </section>
+  {% call case.hero('band-bestegg', 'beh1', "An app for nearly 1.5 million customers:", 'beh2', "Bringing loan management to iOS and Android", true) %}
+    {{ case.heroImage('bestegg', 'beAltHero', "The Best Egg app’s sign-in screen on a phone held in a hand, next to a person using her phone and an “Auto pay status: enrolled” card.", false, 'lt') }}
+    {{ case.heroImage('bestegg', 'beAltHero', "The Best Egg app’s sign-in screen on a phone held in a hand, next to a person using her phone and an “Auto pay status: enrolled” card.", true, 'dk') }}
+    <img class="hero-badge" src="/assets/badge-bestegg.webp" alt="Best Egg" width="202" height="74" />
+  {% endcall %}
 
-  <div class="hero-band be-band">
-    <img
-      loading="lazy"
-      decoding="async"
-      class="lt"
-      src="/assets/bestegg-hero.webp"
-      data-i18n-alt="beAltHero"
-      alt="The Best Egg app’s sign-in screen on a phone held in a hand, next to a person using her phone and an “Auto pay status: enrolled” card."
-      width="1440"
-      height="834"
-    />
-    <img
-      loading="lazy"
-      decoding="async"
-      class="dk"
-      src="/assets/bestegg-hero-dark.webp"
-      data-i18n-alt="beAltHero"
-      alt="The Best Egg app’s sign-in screen on a phone held in a hand, next to a person using her phone and an “Auto pay status: enrolled” card."
-      width="1440"
-      height="834"
-    />
-  </div>
-
-  <div class="wrap">
-    <hr class="rule" />
-    <dl class="summary">
-      <div>
-        <dt data-i18n="sumRole">Role</dt>
-        <dd data-i18n="beRoleV">UX/UI Designer</dd>
-      </div>
-      <div>
-        <dt data-i18n="sumTime">Timeline</dt>
-        <dd data-i18n="beTimeV">Mar 2024 - Sep 2024</dd>
-      </div>
-      <div>
-        <dt data-i18n="sumPlat">Platform</dt>
-        <dd>iOS · Android</dd>
-      </div>
-      <div>
-        <dt data-i18n="sumTeam">Team</dt>
-        <dd>Product Designer · Content Designer · Design Director</dd>
-      </div>
-      <div>
-        <dt data-i18n="sumResp">Responsibilities</dt>
-        <dd data-i18n="beRespV">UI · Flows, States &amp; Edge Cases mapping</dd>
-      </div>
-    </dl>
-
-    <section class="chapter" aria-labelledby="be-overview">
-      <h2 class="t-h4" id="be-overview" data-i18n="ovTitle">01 · Overview</h2>
-      <div class="chapter-body pair">
-        <div>
-          <h3 data-i18n="ovProbT">The problem</h3>
-          <p data-i18n="beProb">
-            Best Egg helps people in the US pay off and consolidate personal loans. In 2024 it had 1.5 million
-            active users on its web platform and no mobile app, so everything they needed to manage their loans
-            lived on the website.
-          </p>
-        </div>
-        <div>
-          <h3 data-i18n="ovGoalT">The goal</h3>
-          <p data-i18n="beGoal">
-            Design the first version of a native iOS and Android app that brings the core account tasks to mobile,
-            while meeting every legal and compliance requirement a lending product carries.
-          </p>
-        </div>
+  <div class="wrap case-body">
+    {{ case.facts({ text: 'UX/UI Designer' }, { key: 'beTimeV', text: "Mar 2024 - Sep 2024" }, { text: 'iOS · Android' }, { text: 'Product Designer · Content Designer · Design Director' }) }}
+    {{ case.impact('secImpact', "Impact", [
+        { valueKey: 'best1v', value: "<span class=\"approx\">~</span>1.5M", key: 'best1', text: "Best Egg customers with no app for managing their loans" },
+        { value: "4", key: 'best2', text: "flows designed for the MVP" },
+        { valueKey: 'best3v', value: "100K+", key: 'best3', text: "Google Play installs since launch" }
+      ]) }}
+    <section class="chapter first" aria-labelledby="c-resp">
+      {{ case.sectionTitle('c-resp', '01', 'secResp', "My Responsibilities") }}
+      {{ case.textRows([
+        { key: 'bere1', title: "Flows, states and edge cases", text: "Mapped every default, loading, error and success state across the flows I owned, down to code mismatches and resend cooldowns." },
+        { key: 'bere2', title: "Desk research", text: "Benchmarked comparable products and looked for documented user behavior, so the patterns adapted from the web had something behind them." },
+        { key: 'bere3', title: "Iteration", text: "Designed in back-and-forth passes with the product designer, trading screens until each flow held. Most of the final credit score screen is mine." },
+        { key: 'bere4', title: "Stakeholder review", text: "Submitted screens for stakeholder, brand and legal review, and co-authored the poster boards each flow was reviewed from." }
+      ]) }}
+    </section>
+    <section class="chapter plain" aria-labelledby="c-overview">
+      {{ case.sectionTitle('c-overview', '02', 'secOver', "Overview") }}
+      {{ case.pair([
+        { titleKey: 'probT', title: "The problem", key: 'beprob', text: "Best Egg offers personal loans in the US, often used to consolidate debt. By late 2023 it had nearly 1.5 million customers and no app for managing their loans, so everything they needed lived on the website." },
+        { titleKey: 'goalT', title: "The goal", key: 'begoal', text: "Design the first version of a native iOS and Android app that brings the core account tasks to mobile, while meeting every legal and compliance requirement a lending product carries." }
+      ], true) }}
+    </section>
+    <section class="chapter" aria-labelledby="c-constraints">
+      {{ case.sectionTitle('c-constraints', '03', 'secConstraints', "Constraints") }}
+      <div class="indent">
+        {{ case.boldQuote('bequote', "An app is more than the website copied onto a smaller screen: it has to meet the expectations of its platform.") }}
+        {{ case.findings([
+        { key: 'bef1', title: "Web first", text: "The app had to inherit the information architecture of Best Egg’s web platform, adapted to a smaller screen, and still feel like a tool of its own, built for what mobile users need." },
+        { key: 'bef2', title: "Legal on every screen", text: "Screens were tied to required legal copy and had to go through multiple bank compliance and legal sign-offs." }
+      ], 'two') }}
       </div>
     </section>
-
-    <section class="chapter" aria-labelledby="be-constraints">
-      <h2 class="t-h4" id="be-constraints" data-i18n="beConTitle">02 · Constraints</h2>
-      <div class="chapter-body quote">
-        <p class="quote-lead" data-i18n="beQuote">
-          An app is more than the website copied onto a smaller screen: it has to meet the expectations of its
-          platform.
-        </p>
-      </div>
-      <ul class="insights two">
-        <li>
-          <p class="t-mono" data-i18n="beC1t">Web first</p>
-          <p data-i18n="beC1">
-            The app had to inherit the information architecture of Best Egg’s web platform, adapted to a smaller
-            screen, and still feel like a tool of its own, built for what mobile users need.
-          </p>
-        </li>
-        <li>
-          <p class="t-mono" data-i18n="beC2t">Legal on every screen</p>
-          <p data-i18n="beC2">
-            Screens were tied to required legal copy and had to go through multiple bank compliance and legal
-            sign-offs.
-          </p>
-        </li>
-      </ul>
+    <section class="chapter" aria-labelledby="c-decisions">
+      {{ case.sectionTitle('c-decisions', '04', 'secDecision', "Decision process") }}
+      {{ case.textRows([
+        { key: 'bed1', title: "Legal copy is layout, not a footnote", text: "A lending app carries copy that is required rather than chosen: the authorization agreement that gates autopay edits, the cutoff time on the payment date screen, the warnings that tell people when the amount they enter is over or under what their contract states. Rather than let that land as a wall of fine print, we built each requirement into the flow itself, so it arrives where the decision is being made instead of at the end." },
+        { key: 'bed2', title: "A dead end still needs a design", text: "Autopay can be set up and edited in the app, but canceling it has to happen by phone. Leaving that implicit could cost somebody a payment, so it is stated on the manage autopay screen, which is where people go looking for it." },
+        { key: 'bed3', title: "One flow, several shapes", text: "The payment flow had to serve someone with a single loan, someone with five, and someone already enrolled in autopay. Rather than branch into separate journeys, the same sequence of steps carries the variants." },
+        { key: 'bed4', title: "We built the review, not just the screens", text: "Brand and legal had to sign off on dozens of states, and a screen on its own tells a reviewer nothing. I co-authored poster boards for each flow: the journey running left to right, every variation and state stacked under the step it belongs to, and callouts tying each screen to the legal copy it carries." }
+      ]) }}
     </section>
-
-    <section class="chapter" aria-labelledby="be-solution">
-      <h2 class="t-h4" id="be-solution" data-i18n="soTitle">03 · Solution</h2>
-
-      <div class="feature">
-        <div class="media">
-          <img
-            loading="lazy"
-            decoding="async"
-            class="lt"
-            src="/assets/bestegg-score.webp"
-            data-i18n-alt="beAltScore"
-            alt="Credit score screen showing 710, labeled Fair, over a history chart, next to cards for credit usage, credit age and payment history, labeled Fair, Good and Excellent, respectively."
-            width="736"
-            height="579"
-          /><img
-            loading="lazy"
-            decoding="async"
-            class="dk"
-            src="/assets/bestegg-score-dark.webp"
-            data-i18n-alt="beAltScore"
-            alt="Credit score screen showing 710, labeled Fair, over a history chart, next to cards for credit usage, credit age and payment history, labeled Fair, Good and Excellent, respectively."
-            width="736"
-            height="579"
-          />
-        </div>
-        <div class="copy-col">
-          <h3 class="t-h5" data-i18n="beF1t">Credit score at a glance</h3>
-          <p data-i18n="beF1">
-            The Tools tab shows each user’s credit score on a five-level scale, with its history over time and the
-            factors behind it, like payment history and credit usage. Even people without a loan can follow it.
-          </p>
-        </div>
-      </div>
-
-      <div class="feature flip right">
-        <div class="copy-col">
-          <h3 class="t-h5" data-i18n="beF2t">Autopay without surprises</h3>
-          <p data-i18n="beF2">
-            Each loan shows whether it’s enrolled in autopay, with a read-only summary of amount, frequency, next
-            due date and payment method. Editing goes through the required consent screen and shows the payment
-            cutoff time.
-          </p>
-        </div>
-        <div class="media">
-          <img
-            loading="lazy"
-            decoding="async"
-            class="lt"
-            src="/assets/bestegg-autopay.webp"
-            data-i18n-alt="beAltAuto"
-            alt="Auto pay updated confirmation screen next to the loan’s enrolled status and the autopay summary."
-            style="--w: 100.14%"
-            width="737"
-            height="563"
-          /><img
-            loading="lazy"
-            decoding="async"
-            class="dk"
-            src="/assets/bestegg-autopay-dark.webp"
-            data-i18n-alt="beAltAuto"
-            alt="Auto pay updated confirmation screen next to the loan’s enrolled status and the autopay summary."
-            style="--w: 100.14%"
-            width="737"
-            height="563"
-          />
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="media">
-          <img
-            loading="lazy"
-            decoding="async"
-            class="lt"
-            src="/assets/bestegg-pay.webp"
-            data-i18n-alt="beAltPay"
-            alt="Payment scheduled confirmation over the screen to review payment details."
-            style="--w: 100.14%"
-            width="737"
-            height="580"
-          /><img
-            loading="lazy"
-            decoding="async"
-            class="dk"
-            src="/assets/bestegg-pay-dark.webp"
-            data-i18n-alt="beAltPay"
-            alt="Payment scheduled confirmation over the screen to review payment details."
-            style="--w: 100.14%"
-            width="737"
-            height="580"
-          />
-        </div>
-        <div class="copy-col">
-          <h3 class="t-h5" data-i18n="beF3t">Pay in a few taps</h3>
-          <p data-i18n="beF3">
-            People pick a loan, amount, payment method and date, then review and confirm. The flow adapts to
-            people with one loan or several, and to those already enrolled in autopay.
-          </p>
-        </div>
-      </div>
+    <section class="chapter" aria-labelledby="c-solution">
+      {{ case.sectionTitle('c-solution', '05', 'secSolution', "Solution") }}
+      {% call case.feature('01', 'bes1', "Credit score at a glance", "The Tools tab shows each user’s credit score on a five-level scale, with its history over time and the factors behind it, like payment history and credit usage. Even people without a loan can follow it.", false) %}
+        {{ case.clip('bestegg-score', 'view', 'beAltScore', "Credit score screen scrolled to the score factors, each labeled from Excellent to Poor, next to cards for credit usage (47%, Fair), credit age (9 years, Good) and payment history (100%, Excellent). The animation starts on the score, 710, over its history chart.", true, '', 736, 552, true) }}
+      {% endcall %}
+      {% call case.feature('02', 'bes2', "Autopay without surprises", "Each loan shows whether it’s enrolled in autopay, with a read-only summary of amount, frequency, next due date and payment method. Editing goes through the required consent screen and shows the payment cutoff time.", true) %}
+        {{ case.picture('bestegg-autopay', 'beAltAuto', "Auto pay updated confirmation screen next to the loan’s enrolled status and the autopay summary.", 'bestegg-autopay-dark') }}
+      {% endcall %}
+      {% call case.feature('03', 'bes3', "Pay in a few taps", "People pick a loan, amount, payment method and date, then review and confirm. The flow adapts to people with one loan or several, and to those already enrolled in autopay.", false) %}
+        {{ case.clip('bestegg-pay', 'loop', 'beAltPay', "Two phone screens: selecting the loan to pay, and the “Payment scheduled!” confirmation. The animation goes through the steps between them: amount, payment method, date and review.", true, '', 736, 552, true) }}
+      {% endcall %}
+    </section>
+    <section class="chapter" aria-labelledby="c-takeaways">
+      {{ case.sectionTitle('c-takeaways', '06', 'secTakeaways', "Takeaways") }}
+      {{ case.markedQuote('betq', "Making payments and extra payments on the app is easy, convenient, and straightforward.", 'betqC', "App Store review, Best Egg app", 'alone') }}
     </section>
   </div>
 </div>
