@@ -1,0 +1,183 @@
+{#
+  Building blocks of the case study pages, matching the "Case page" components in the Passiflora library.
+  The copy is passed in English, as HTML; `key` is its name in js/i18n/pt.js (titles use the same key plus "t").
+#}
+
+{# Page title and the full-width image band with the client's logo. The band's content is the caller's. #}
+{% macro hero(name, keyA, lineA, keyB, lineB, wide=false) %}
+<section class="case-hero{% if wide %} wide{% endif %}">
+  <div class="wrap">
+    <h1 class="t-hero-s">
+      <span data-i18n="{{ keyA }}">{{ lineA | safe }}</span>
+      <span class="line2" data-i18n="{{ keyB }}">{{ lineB | safe }}</span>
+    </h1>
+  </div>
+</section>
+<div class="hero-band {{ name }}">{{ caller() }}</div>
+{% endmacro %}
+
+{# Hero picture: a small file for screens up to 1440px wide, a large one for the rest and for dense screens. #}
+{% macro heroImage(name, key, alt, dark=false, cls='') %}
+<img
+  class="hero-photo{% if cls %} {{ cls }}{% endif %}"
+  src="/assets/{{ name }}-hero{% if dark %}-dark{% endif %}-1440.webp"
+  srcset="/assets/{{ name }}-hero{% if dark %}-dark{% endif %}-1440.webp 1440w, /assets/{{ name }}-hero{% if dark %}-dark{% endif %}.webp 2880w"
+  sizes="max(100vw, 1084px)"
+  data-i18n-alt="{{ key }}"
+  alt="{{ alt }}"
+  width="1440"
+  height="793"
+  fetchpriority="high"
+/>
+{% endmacro %}
+
+{# Project facts: role, timeline, platform, team. A value without a key is the same in both languages. #}
+{% macro facts(role, timeline, platform, team) %}
+<dl class="facts">
+  <div><dt data-i18n="sumRole">Role</dt><dd{% if role.key %} data-i18n="{{ role.key }}"{% endif %}>{{ role.text | safe }}</dd></div>
+  <div><dt data-i18n="sumTime">Timeline</dt><dd{% if timeline.key %} data-i18n="{{ timeline.key }}"{% endif %}>{{ timeline.text | safe }}</dd></div>
+  <div><dt data-i18n="sumPlat">Platform</dt><dd{% if platform.key %} data-i18n="{{ platform.key }}"{% endif %}>{{ platform.text | safe }}</dd></div>
+  <div><dt data-i18n="sumTeam">Team</dt><dd{% if team.key %} data-i18n="{{ team.key }}"{% endif %}>{{ team.text | safe }}</dd></div>
+</dl>
+{% endmacro %}
+
+{# Glass band with three big numbers. #}
+{% macro impact(titleKey, title, stats) %}
+<section class="impact" aria-labelledby="c-impact">
+  <h2 class="t-section" id="c-impact" data-i18n="{{ titleKey }}">{{ title }}</h2>
+  <ul>
+    {% for stat in stats %}
+    <li class="impact-stat">
+      <b{% if stat.valueKey %} data-i18n="{{ stat.valueKey }}"{% endif %}>{{ stat.value | safe }}</b>
+      <span data-i18n="{{ stat.key }}">{{ stat.text | safe }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{# Section title with its number in a softer ink. #}
+{% macro sectionTitle(id, number, key, title) %}
+<h2 class="t-section" id="{{ id }}"><span class="section-number">{{ number }}.</span> <span data-i18n="{{ key }}">{{ title }}</span></h2>
+{% endmacro %}
+
+{# Title on the left, text on the right, a line between rows. #}
+{% macro textRows(items) %}
+<ul class="text-rows">
+  {% for item in items %}
+  <li>
+    <h3 class="t-h5" data-i18n="{{ item.key }}t">{{ item.title | safe }}</h3>
+    <p data-i18n="{{ item.key }}">{{ item.text | safe }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# The problem and the goal, or the two halves of the 3tentos takeaways. #}
+{% macro pair(items, indent=false) %}
+<div class="pair{% if indent %} indent{% endif %}">
+  {% for item in items %}
+  <div>
+    <h3{% if item.small %} class="t-h5"{% endif %} data-i18n="{{ item.titleKey }}">{{ item.title | safe }}</h3>
+    <p data-i18n="{{ item.key }}">{{ item.text | safe }}</p>
+    {% if item.note %}<p class="t-caption" data-i18n="{{ item.noteKey }}">{{ item.note | safe }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro findings(items, cls) %}
+<ul class="findings {{ cls }}">
+  {% for item in items %}
+  <li>
+    <h3 class="t-h5" data-i18n="{{ item.key }}t">{{ item.title | safe }}</h3>
+    <p data-i18n="{{ item.key }}">{{ item.text | safe }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# Quote between two large marks. #}
+{% macro markedQuote(key, text, captionKey, caption, cls='') %}
+<figure class="marked-quote{% if cls %} {{ cls }}{% endif %}">
+  <blockquote>
+    <svg class="mark open" viewBox="0 0 96 86" aria-hidden="true" focusable="false"><use href="#icon-quote" /></svg>
+    <p data-i18n="{{ key }}">{{ text | safe }}</p>
+    <svg class="mark close" viewBox="0 0 96 86" aria-hidden="true" focusable="false"><use href="#icon-quote" /></svg>
+  </blockquote>
+  <figcaption data-i18n="{{ captionKey }}">{{ caption | safe }}</figcaption>
+</figure>
+{% endmacro %}
+
+{# Bold quote or statement; the caption is optional. #}
+{% macro boldQuote(key, text, captionKey='', caption='', cls='') %}
+<figure class="bold-quote{% if cls %} {{ cls }}{% endif %}">
+  <blockquote data-i18n="{{ key }}">{{ text | safe }}</blockquote>
+  {% if caption %}<figcaption data-i18n="{{ captionKey }}">{{ caption | safe }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
+{# One feature: the caller's media on one side, title, text and a large number on the other.
+   `text` is one paragraph or a list; the paragraphs' keys are key, key + "b"… #}
+{% macro feature(number, key, title, text, flip=false, captionKey='', caption='') %}
+<div class="feature{% if flip %} flip{% endif %}">
+  <div class="media-col">
+    {{ caller() }}
+    {% if caption %}<p class="t-caption" data-i18n="{{ captionKey }}">{{ caption | safe }}</p>{% endif %}
+  </div>
+  <div class="copy-col">
+    <h3 class="t-h5" data-i18n="{{ key }}t">{{ title | safe }}</h3>
+    {% if text is string %}
+    <p data-i18n="{{ key }}">{{ text | safe }}</p>
+    {% else %}{% for paragraph in text %}
+    <p data-i18n="{{ key }}{{ '' if loop.first else 'b' }}">{{ paragraph | safe }}</p>
+    {% endfor %}{% endif %}
+    <span class="feature-number" aria-hidden="true">{{ number }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{# Feature image, 736 by 552. `dark` names a second file for the dark theme. #}
+{% macro picture(file, key, alt, dark='') %}
+<div class="media">
+  <img{% if dark %} class="lt"{% endif %} src="/assets/{{ file }}.webp" data-i18n-alt="{{ key }}" alt="{{ alt }}" width="736" height="552" loading="lazy" decoding="async" />
+  {%- if dark %}
+  <img class="dk" src="/assets/{{ dark }}.webp" data-i18n-alt="{{ key }}" alt="{{ alt }}" width="736" height="552" loading="lazy" decoding="async" />
+  {%- endif %}
+</div>
+{% endmacro %}
+
+{# Before/after slider (js/compare.js). The description is read with the hidden range input. #}
+{% macro compare(before, after, key, description) %}
+<div class="media compare" data-compare>
+  <img class="layer after" src="/assets/{{ after }}.webp" alt="" width="1472" height="1104" loading="lazy" decoding="async" draggable="false" />
+  <img class="layer before" src="/assets/{{ before }}.webp" alt="" width="1472" height="1104" loading="lazy" decoding="async" draggable="false" />
+  <span class="tag tag-before" aria-hidden="true" data-i18n="cmpBefore">Before</span>
+  <span class="tag tag-after" aria-hidden="true" data-i18n="cmpAfter">After</span>
+  <span class="divider" aria-hidden="true"></span>
+  <span class="handle" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#icon-chevrons-left-right" /></svg></span>
+  <input type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after" data-i18n-aria="cmpAria" aria-describedby="cmp-{{ key }}" />
+  <p class="visually-hidden" id="cmp-{{ key }}" data-i18n="{{ key }}">{{ description }}</p>
+</div>
+{% endmacro %}
+
+{% macro motionButton(attribute) %}
+<button type="button" class="motion-btn" {{ attribute }} data-paused="false" aria-label="Pause animation" data-tip="Pause animation">
+  <svg class="i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-pause" /></svg>
+  <svg class="i-play" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-play" /></svg>
+</button>
+{% endmacro %}
+
+{# Screen recording over its still (js/clips.js). mode: "hover" plays once on hover, tap or the button; "view" plays
+   once when it scrolls into view; "loop" repeats while it is in view. `alpha` clips are see-through WebM files,
+   with an MP4 for each theme for Safari. #}
+{% macro clip(file, mode, key, alt, alpha=false, cls='', width=736, height=552, dark=false) %}
+<div class="media clip{% if alpha %} alpha{% endif %}{% if cls %} {{ cls }}{% endif %}" data-clip="{{ file }}" data-mode="{{ mode }}"{% if alpha %} data-alpha{% endif %}{% if dark %} data-dark{% endif %}>
+  <img{% if dark %} class="lt"{% endif %} src="/assets/{{ file }}.webp" data-i18n-alt="{{ key }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" />
+  {%- if dark %}
+  <img class="dk" src="/assets/{{ file }}-dark.webp" data-i18n-alt="{{ key }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async" />
+  {%- endif %}
+  <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"{% if mode == 'loop' %} loop{% endif %}></video>
+  {{ motionButton('data-clip-toggle') }}
+</div>
+{% endmacro %}

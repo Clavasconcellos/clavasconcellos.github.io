@@ -1,4 +1,4 @@
-/* Site header: the Projects dropdown and the mobile menu panel. */
+/* Site header: the Case Studies dropdown and the mobile menu panel. */
 import { root } from './utils.js';
 
 let projectsButton, projectsMenu, menuButton, panel;
@@ -75,7 +75,7 @@ export function initHeader() {
       if (first) requestAnimationFrame(() => first.focus());
     }
   });
-  /* close the Projects list when focus or a click lands outside it */
+  /* close the Case Studies list when focus or a click lands outside it */
   projectsButton.closest('.menu-wrap').addEventListener('focusout', (event) => {
     if (menuOpen() && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
   });
@@ -89,7 +89,7 @@ export function initHeader() {
     menuButton.focus();
   });
   panel.addEventListener('keydown', trapFocus);
-  window.matchMedia('(min-width:900px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width:1024px)').addEventListener('change', (event) => {
     if (event.matches) closePanel();
   });
 

@@ -30,7 +30,7 @@ function syncVideo() {
   });
 }
 
-function setButton(button, isPaused) {
+export function setButton(button, isPaused) {
   const label = isPaused ? t('playAnim') : t('pauseAnim');
   button.dataset.paused = String(isPaused);
   button.setAttribute('aria-label', label);
@@ -51,13 +51,16 @@ function pickVideoFormat() {
   root.classList.toggle('alpha-ok', canPlayAlpha && !reducedMotion.matches);
 }
 
-export function initMotion() {
-  /* WebKit (Safari, and every browser on iPhone/iPad, e.g. Chrome's CriOS) can say it plays VP9 WebM
-     but drops the alpha channel, which shows a black box. Desktop Chromium UAs carry a "Chrome" token. */
+/* WebKit (Safari, and every browser on iPhone/iPad, e.g. Chrome's CriOS) can say it plays VP9 WebM
+   but drops the alpha channel, which shows a black box. Desktop Chromium UAs carry a "Chrome" token. */
+export function playsAlphaVideo() {
   const ua = navigator.userAgent;
   const isWebKit = /AppleWebKit/i.test(ua) && !/Chrome|Chromium|Android/i.test(ua);
-  const alpha = document.querySelector('.hero-video.alpha');
-  canPlayAlpha = !isWebKit && Boolean(alpha?.canPlayType('video/webm; codecs="vp9"'));
+  return !isWebKit && Boolean(document.createElement('video').canPlayType('video/webm; codecs="vp9"'));
+}
+
+export function initMotion() {
+  canPlayAlpha = playsAlphaVideo();
   pickVideoFormat();
   videos = [...document.querySelectorAll('.hero-video')];
   paused = storage.get('cpv-motion') === 'paused';

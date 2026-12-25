@@ -1,21 +1,17 @@
+{%- set forward = site.forward[route] %}
 <footer class="site-footer">
-  <div class="wrap grid">
+  <div class="wrap foot-grid">
     <div class="foot-brand">
-      <img
-        class="logo-v lt"
-        src="/assets/logo-v.png"
-        alt="CPV, Clarissa Pilla Vasconcellos, Product Designer"
-        width="219"
-        height="145"
-      />
-      <img
-        class="logo-v dk"
-        src="/assets/logo-v-dark.png"
-        alt="CPV, Clarissa Pilla Vasconcellos, Product Designer"
-        width="219"
-        height="145"
-      />
+      <img class="logo-v lt" src="/assets/logo-v.png" alt="CPV, Clarissa Pilla Vasconcellos, Product Designer" width="219" height="145" />
+      <img class="logo-v dk" src="/assets/logo-v-dark.png" alt="CPV, Clarissa Pilla Vasconcellos, Product Designer" width="219" height="145" />
+      <img class="logo-m lt" src="/assets/logo-mark.png" alt="CPV, Clarissa Pilla Vasconcellos, Product Designer" width="73" height="35" />
+      <img class="logo-m dk" src="/assets/logo-mark-dark.png" alt="CPV, Clarissa Pilla Vasconcellos, Product Designer" width="73" height="35" />
       <div class="socials">
+        {%- if site.figmaUrl %}
+        <a href="{{ site.figmaUrl }}" target="_blank" rel="noopener" aria-label="Clarissa on Figma" data-i18n-aria="figAria"
+          ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#icon-figma" /></svg
+        ></a>
+        {%- endif %}
         <a
           href="https://www.linkedin.com/in/clarissapillavasconcellos/"
           target="_blank"
@@ -32,21 +28,30 @@
       </div>
     </div>
     <nav class="foot-list" aria-labelledby="foot-projects">
-      <h2 id="foot-projects" data-i18n="navProjects">Projects</h2>
+      <h2 id="foot-projects" data-i18n="navProjects">Case Studies</h2>
       <ul>
-        <li><a href="/3tentos/"{% if route == '3tentos' %} aria-current="page"{% endif %}>3tentos</a></li>
-        <li><a href="/bestegg/"{% if route == 'bestegg' %} aria-current="page"{% endif %}>Best Egg</a></li>
-        <li><a href="/tentoscap/"{% if route == 'tentoscap' %} aria-current="page"{% endif %}>TentosCap</a></li>
-        <li><a href="/foca/"{% if route == 'foca' %} aria-current="page"{% endif %} data-i18n="fnc">Foca no Concurso (Focus on the Exam)</a></li>
+        {%- for case in site.cases %}
+        <li><a href="/{{ case.route }}/"{% if route == case.route %} aria-current="page"{% endif %}{% if case.key %} data-i18n="{{ case.key }}"{% endif %}>{{ case.name }}</a></li>
+        {%- endfor %}
       </ul>
     </nav>
+    {%- if forward %}
+    {%- set target = site.cases[forward.to] %}
+    <a class="foot-forward" href="/{{ target.route }}/">
+      <span class="t-eyebrow" data-i18n="{{ forward.key }}">{{ forward.label }}</span>
+      <span class="foot-forward-name"
+        ><span{% if target.key %} data-i18n="{{ target.key }}"{% endif %}>{{ target.name }}</span
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right" /></svg
+      ></span>
+    </a>
+    {%- endif %}
+    <p class="foot-disclaimer t-caption" data-i18n="disclaimer">
+      Trademarks and logos belong to their respective owners. Work shown for portfolio purposes only; names, data, and
+      figures are fictional or altered to protect confidential information.
+    </p>
     <div class="foot-bottom">
       <p data-i18n="rights">© 2026 CPV. All rights reserved.</p>
       <p data-i18n="madeWith">Designed &amp; built with intention.</p>
-      <p class="foot-disclaimer t-caption" data-i18n="disclaimer">
-        Trademarks and logos belong to their respective owners. Work shown for portfolio purposes only; names, data,
-        and figures are fictional or altered to protect confidential information.
-      </p>
     </div>
   </div>
 </footer>

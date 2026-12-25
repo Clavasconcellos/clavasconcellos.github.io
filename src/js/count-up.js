@@ -1,4 +1,4 @@
-/* About stats: numbers count up once when they scroll into view ("5 yrs", "5+"), and "Gold medal" rolls up
+/* Stats on the home page and in the case studies: numbers count up once when they scroll into view ("5 yrs", "5+"), and "Gold medal" rolls up
    through bronze and silver like a slot machine, and "Human & AI" rolls Human, AI, Human & AI (Figma: Portfolio Redesign 1157:94748).
    Only the moving part changes, so the text and its translation stay as they are; the roll is aria-hidden
    while a hidden copy of the final text is read out. Nothing moves with reduced motion. */
@@ -46,18 +46,34 @@ function whenRevealed(el, callback) {
   check();
 }
 
-function run(el) {
-  const match = (el.dataset.final || el.textContent).match(/^(\D*)(\d+)(.*)$/s);
-  if (!match) return;
-  const [, before, digits, after] = match;
-  const end = Number(digits);
+/* The first number in the element, wherever it sits ("5+ yrs", "323:1", "~1.5M" with its own span for the tilde).
+   `node` is the piece of text that holds it, so the rest of the markup is left alone. Counting to 1 says nothing. */
+function findNumber(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const match = node.data.match(/^(\D*)(\d+)(?:([.,])(\d))?(.*)$/s);
+    if (!match) continue;
+    const [, before, whole, mark = '', decimal = '', after] = match;
+    const end = Number(decimal ? `${whole}.${decimal}` : whole);
+    if (end <= 1) return null;
+    const write = (value) => {
+      const text = decimal ? value.toFixed(1).replace('.', mark) : String(Math.round(value));
+      node.data = before + text + after;
+    };
+    return { end, write };
+  }
+  return null;
+}
+
+function run({ end, write }) {
   const start = performance.now();
   const id = runId;
   const step = (now) => {
     /* the language may change mid-count; stop and leave the translated text alone */
     if (id !== runId) return;
-    const t = Math.min(1, (now - start) / DURATION);
-    el.textContent = before + Math.round(end * ease(t)) + after;
+    const t = Math.min(1, Math.max(0, (now - start) / DURATION));
+    write(end * ease(t));
     if (t < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -99,9 +115,13 @@ function roll(el) {
 }
 
 export function initCountUp() {
-  const numbers = [...document.querySelectorAll('.stat b')].filter((el) => /^\D*\d/.test(el.textContent));
+  const numbers = new Map(
+    [...document.querySelectorAll('.stat b:not([data-roll]), .impact-stat b')]
+      .map((el) => [el, findNumber(el)])
+      .filter(([, number]) => number),
+  );
   const rolls = [...document.querySelectorAll('.stat b[data-roll]')];
-  if (!(numbers.length + rolls.length) || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+  if (!(numbers.size + rolls.length) || reducedMotion.matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -111,18 +131,15 @@ export function initCountUp() {
         whenRevealed(entry.target, () => {
           if (id !== runId) return;
           if (entry.target.dataset.roll) roll(entry.target);
-          else run(entry.target);
+          else run(numbers.get(entry.target));
         });
       });
     },
     { threshold: 0.6, rootMargin: '0px 0px -10% 0px' },
   );
-  numbers.forEach((el) => {
+  numbers.forEach((number, el) => {
     /* start below the fold at zero, so the count never jumps back after the block has appeared */
-    if (el.getBoundingClientRect().top > window.innerHeight) {
-      el.dataset.final = el.textContent;
-      el.textContent = el.textContent.replace(/\d+/, '0');
-    }
+    if (el.getBoundingClientRect().top > window.innerHeight) number.write(0);
     io.observe(el);
   });
   rolls.forEach((el) => {
@@ -134,6 +151,7 @@ export function initCountUp() {
   on('cpv:langchange', () => {
     runId += 1;
     io.disconnect();
-    numbers.forEach((el) => delete el.dataset.final);
+    /* numbers that are the same in both languages are not rewritten, so finish them here */
+    numbers.forEach(({ end, write }) => write(end));
   });
 }

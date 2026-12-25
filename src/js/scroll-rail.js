@@ -1,19 +1,17 @@
-/* Home "How I work" section: scroll-linked progress.
-   Each step's bar fills while that step passes a reading line in the middle of the screen, and the green line
-   beside the step index grows from nothing to the full list as the four steps are read. The step being read is
-   marked with aria-current. The fills follow the scroll position directly (no animation), so they stay on with
-   reduced motion; only smooth scrolling for the index links is turned off. */
+/* Section index with a line that grows as the page is read: "How I work" on the home page and the resume sections.
+   Each block's bar fills while that block passes a reading line in the middle of the screen, and the green line
+   beside the index grows from nothing to the full list. The block being read is marked with aria-current.
+   The fills follow the scroll position directly (no animation), so they stay on with reduced motion; only smooth
+   scrolling for the index links is turned off. */
 import { reducedMotion } from './utils.js';
 
 const READ_LINE = 0.5; /* share of the viewport height */
 
-export function initHowIWork() {
-  const section = document.querySelector('.ai');
-  if (!section) return;
-  const steps = [...section.querySelectorAll('.ai-step')];
-  const bars = steps.map((step) => step.querySelector('.ai-bar span'));
-  const rail = section.querySelector('.ai-rail-fill');
-  const links = [...section.querySelectorAll('.ai-rail a')];
+function setupRail(section, blockSelector, barSelector) {
+  const blocks = [...section.querySelectorAll(blockSelector)];
+  const bars = blocks.map((block) => block.querySelector(barSelector));
+  const rail = section.querySelector('.rail-fill');
+  const links = [...section.querySelectorAll('.rail a')];
   let ticking = false;
   let current = -1;
 
@@ -21,18 +19,18 @@ export function initHowIWork() {
     ticking = false;
     const line = window.innerHeight * READ_LINE;
     let total = 0;
-    steps.forEach((step, i) => {
-      const rect = step.getBoundingClientRect();
+    blocks.forEach((block, i) => {
+      const rect = block.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (line - rect.top) / rect.height));
       total += p;
       if (bars[i]) bars[i].style.setProperty('--p', p.toFixed(4));
     });
-    if (rail) rail.style.setProperty('--p', (total / steps.length).toFixed(4));
-    const active = Math.min(steps.length - 1, Math.floor(total));
+    if (rail) rail.style.setProperty('--p', (total / blocks.length).toFixed(4));
+    const active = Math.min(blocks.length - 1, Math.floor(total));
     if (active !== current) {
       current = active;
       links.forEach((link, i) => {
-        if (i === active) link.setAttribute('aria-current', 'step');
+        if (i === active) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
     }
@@ -75,4 +73,11 @@ export function initHowIWork() {
       history.replaceState(null, '', link.getAttribute('href'));
     });
   });
+}
+
+export function initScrollRail() {
+  const howIWork = document.querySelector('.ai');
+  if (howIWork) setupRail(howIWork, '.ai-step', '.ai-bar span');
+  const resume = document.querySelector('.rv-layout');
+  if (resume) setupRail(resume, '.rv-section', '.rv-bar span');
 }
