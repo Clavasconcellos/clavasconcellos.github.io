@@ -21,8 +21,8 @@ export default {
     tentoscap: { to: 3, label: 'Next case', key: 'nextCase' },
     foca: { to: 0, label: 'Back to the first case', key: 'backFirst' },
   },
-  /* Figma profile shown next to LinkedIn in the footer. Empty = no icon. */
-  figmaUrl: '',
+  /* Figma profile shown next to LinkedIn in the footer. */
+  figmaUrl: 'https://www.figma.com/@clavasconcellos',
   /* every page except home, by its address: used to redirect the old /#3tentos style links */
   routes: ['resume', '3tentos', 'bestegg', 'tentoscap', 'foca'],
   /* Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no tracking code on the site.
