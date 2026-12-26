@@ -56,7 +56,7 @@
 .compare .handle {
   position: absolute;
   top: 50%;
-  left: var(--pos);
+  left: clamp(24px, var(--pos), calc(100% - 24px)); /* stays whole at both ends */
   width: 48px;
   height: 48px;
   transform: translate(-50%, -50%);
@@ -101,6 +101,13 @@
   box-shadow: 0 1px 3px rgba(4, 8, 20, 0.12);
   pointer-events: none;
   transition: opacity 0.2s ease-out;
+}
+@media (max-width: 599px) {
+  .compare .tag {
+    top: 2px;
+    height: 20px;
+    padding: 0 10px;
+  }
 }
 .compare .tag-before {
   left: 16px;

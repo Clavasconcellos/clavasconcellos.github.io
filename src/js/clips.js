@@ -11,7 +11,7 @@ const LOAD_AHEAD = '600px 0px';
 const isDark = () => root.classList.contains('is-dark');
 
 function setupClip(box) {
-  const { clip, mode } = box.dataset;
+  const { clip, mode, version } = box.dataset;
   const video = box.querySelector('video');
   const button = box.querySelector('[data-clip-toggle]');
   const seeThrough = 'alpha' in box.dataset;
@@ -22,10 +22,12 @@ function setupClip(box) {
   let played = false;
 
   /* Safari can't show see-through WebM, so it gets an MP4 already blended for each theme */
-  const wantedSource = () => {
-    if (useAlpha) return `/assets/${clip}${darkVersion && isDark() ? '-dark' : ''}.webm`;
-    return `/assets/${clip}${seeThrough && isDark() ? '-dark' : ''}.mp4`;
+  const wantedFile = () => {
+    if (useAlpha) return `${clip}${darkVersion && isDark() ? '-dark' : ''}.webm`;
+    return `${clip}${seeThrough && isDark() ? '-dark' : ''}.mp4`;
   };
+  /* the published build adds the version (version-files.js) */
+  const wantedSource = () => `/assets/${wantedFile()}${version ? `?v=${version}` : ''}`;
   const load = () => {
     if (source === wantedSource()) return;
     source = wantedSource();
