@@ -56,7 +56,7 @@
 .compare .handle {
   position: absolute;
   top: 50%;
-  left: var(--pos);
+  left: clamp(24px, var(--pos), calc(100% - 24px)); /* stays whole at both ends */
   width: 48px;
   height: 48px;
   transform: translate(-50%, -50%);
@@ -65,6 +65,7 @@
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
+  box-shadow: 0 0 0 1px var(--btn-ring);
   transition: background-color 0.15s ease-out;
   pointer-events: none;
 }
@@ -102,6 +103,13 @@
   pointer-events: none;
   transition: opacity 0.2s ease-out;
 }
+@media (max-width: 599px) {
+  .compare .tag {
+    top: 2px;
+    height: 20px;
+    padding: 0 10px;
+  }
+}
 .compare .tag-before {
   left: 16px;
 }
@@ -137,6 +145,7 @@
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
+  box-shadow: 0 0 0 1px var(--btn-ring);
   cursor: pointer;
 }
 .motion-btn svg {

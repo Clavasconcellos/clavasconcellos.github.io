@@ -518,7 +518,7 @@ html.menu-open {
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.5;
-  padding-bottom: 16px;
+  padding-bottom: 28px;
   font-variation-settings:
     'YTLC' 440,
     'wdth' 100;
@@ -561,6 +561,7 @@ html.menu-open {
   justify-content: flex-end;
   gap: 12px;
   font-family: var(--f-display);
+  word-spacing: var(--word-gap);
   font-weight: 600;
   font-size: 2.25rem;
   line-height: 1.2;

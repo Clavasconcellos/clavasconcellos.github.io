@@ -62,6 +62,7 @@ src/
   assets/logos.svg    animated project logos (SVG sprite)
   assets/             images, video and icons
 eleventy.config.js    build settings
+version-files.js      versions the CSS, JS and asset links, so browsers never mix two releases
 .github/workflows/    builds every pull request; builds and publishes every merge to main
 ```
 

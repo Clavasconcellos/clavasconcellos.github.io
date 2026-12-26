@@ -262,7 +262,7 @@ export default {
   t3s3: 'O PAP é onde os consultores planejam a safra de cada talhão, do plantio à colheita, com as doses de produtos calculadas a partir do tamanho do talhão. Projetei a primeira versão em 2022 com outra estagiária.',
   t3s3t: 'Um plano de safra para cada talhão',
   altPap:
-    'Antes: um estudo do plano na largura de um celular, como uma linha do tempo vertical com um trilho de datas. Depois: a tela final no desktop, com as etapas, os produtos e as doses do plano em um painel lateral sobre o mapa de satélite do talhão.',
+    'Antes: um wireframe do plano como uma linha do tempo vertical com um trilho de datas. Depois: a tela final no desktop, com as etapas, os produtos e as doses do plano em um painel lateral sobre o mapa de satélite do talhão.',
   t3s4: 'Observar os consultores trabalhando deixou uma coisa óbvia: notebooks não combinam com um trabalho que acontece nas estradas e entre fazendas, muitas vezes sem sinal. Propus telas mobile-first, que funcionam offline e sincronizam sozinhas quando a conexão volta. O cliente não estava pronto para investir nisso na época, mas a ideia nunca saiu da minha cabeça.',
   t3s4t: 'Um conjunto de ferramentas para levar na estrada',
   f4cap: 'Imagens de satélite nos mockups: ©2026 Google; Airbus, CNES, Maxar Technologies.',

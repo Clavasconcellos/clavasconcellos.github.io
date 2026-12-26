@@ -17,17 +17,18 @@
   --focus: #1e40af;
   --rule: #cdcdcd;
   --hairline: rgba(4, 8, 20, 0.16);
-  --chip: #d9d9d9;
+  --chip: #f7f8fa;
   --paper: #ffffff;
   --glass: rgba(255, 255, 255, 0.55);
   --band-light: rgba(245, 245, 245, 0.4);
   --band-gray: rgba(217, 217, 217, 0.4);
   --band-white: rgba(255, 255, 255, 0.4);
   --menu-border: #aeb1b8;
+  --btn-ring: transparent; /* edge of round buttons that sit on pictures */
   --option-hover: #f5f5f5;
   --check: #025417;
-  --thumb: #ffffff;
-  --thumb-2: #ffffff;
+  --thumb: #f7f8fa;
+  --thumb-2: #f7f8fa;
   --bar-bg: rgba(255, 255, 255, 0.38);
   --bar-edge: rgba(255, 255, 255, 0.65);
   --btn-bg: #040814;
@@ -106,6 +107,7 @@
   --track: #b3b3b3;
 
   --f-display: 'Reem Kufi', 'Trebuchet MS', system-ui, sans-serif;
+  --word-gap: 0.1em; /* Reem Kufi's space is narrow, and the headings also use tight letter spacing */
   --f-body: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -126,6 +128,7 @@
 }
 @media (max-width: 599px) {
   :root {
+    --word-gap: 0.08em;
     --margin: 24px;
     --gutter: 40px;
     --cols: 2;
@@ -146,17 +149,18 @@
     --focus: #8fb8ff;
     --rule: #767676;
     --hairline: rgba(255, 255, 255, 0.18);
-    --chip: rgba(62, 65, 74, 0.7);
+    --chip: #242834;
     --paper: #040814;
     --glass: rgba(16, 20, 32, 0.55);
     --band-light: rgba(36, 40, 52, 0.4);
     --band-gray: rgba(62, 65, 74, 0.4);
     --band-white: rgba(16, 20, 32, 0.4);
     --menu-border: #d7d8db;
+    --btn-ring: #7d808a;
     --option-hover: #31353f;
     --check: #cff7d9;
-    --thumb: #040814;
-    --thumb-2: #13100d;
+    --thumb: #242834;
+    --thumb-2: #242834;
     --bar-bg: rgba(16, 20, 32, 0.45);
     --bar-edge: rgba(255, 255, 255, 0.08);
     --btn-bg: #ffffff;
@@ -199,17 +203,18 @@
   --focus: #8fb8ff;
   --rule: #767676;
   --hairline: rgba(255, 255, 255, 0.18);
-  --chip: rgba(62, 65, 74, 0.7);
+  --chip: #242834;
   --paper: #040814;
   --glass: rgba(16, 20, 32, 0.55);
   --band-light: rgba(36, 40, 52, 0.4);
   --band-gray: rgba(62, 65, 74, 0.4);
   --band-white: rgba(16, 20, 32, 0.4);
   --menu-border: #d7d8db;
+  --btn-ring: #7d808a;
   --option-hover: #31353f;
   --check: #cff7d9;
-  --thumb: #040814;
-  --thumb-2: #13100d;
+  --thumb: #242834;
+  --thumb-2: #242834;
   --bar-bg: rgba(16, 20, 32, 0.45);
   --bar-edge: rgba(255, 255, 255, 0.08);
   --btn-bg: #ffffff;
