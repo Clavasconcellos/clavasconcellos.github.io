@@ -24,6 +24,7 @@
   --band-gray: rgba(217, 217, 217, 0.4);
   --band-white: rgba(255, 255, 255, 0.4);
   --menu-border: #aeb1b8;
+  --btn-ring: transparent; /* edge of round buttons that sit on pictures */
   --option-hover: #f5f5f5;
   --check: #025417;
   --thumb: #f7f8fa;
@@ -153,6 +154,7 @@
     --band-gray: rgba(62, 65, 74, 0.4);
     --band-white: rgba(16, 20, 32, 0.4);
     --menu-border: #d7d8db;
+    --btn-ring: #7d808a;
     --option-hover: #31353f;
     --check: #cff7d9;
     --thumb: #242834;
@@ -206,6 +208,7 @@
   --band-gray: rgba(62, 65, 74, 0.4);
   --band-white: rgba(16, 20, 32, 0.4);
   --menu-border: #d7d8db;
+  --btn-ring: #7d808a;
   --option-hover: #31353f;
   --check: #cff7d9;
   --thumb: #242834;

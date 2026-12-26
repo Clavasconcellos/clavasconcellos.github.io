@@ -65,6 +65,7 @@
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
+  box-shadow: 0 0 0 1px var(--btn-ring);
   transition: background-color 0.15s ease-out;
   pointer-events: none;
 }
@@ -144,6 +145,7 @@
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
+  box-shadow: 0 0 0 1px var(--btn-ring);
   cursor: pointer;
 }
 .motion-btn svg {
