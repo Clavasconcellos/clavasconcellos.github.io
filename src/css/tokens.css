@@ -107,6 +107,7 @@
   --track: #b3b3b3;
 
   --f-display: 'Reem Kufi', 'Trebuchet MS', system-ui, sans-serif;
+  --word-gap: 0.1em; /* Reem Kufi's space is narrow, and the headings also use tight letter spacing */
   --f-body: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -127,6 +128,7 @@
 }
 @media (max-width: 599px) {
   :root {
+    --word-gap: 0.08em;
     --margin: 24px;
     --gutter: 40px;
     --cols: 2;
